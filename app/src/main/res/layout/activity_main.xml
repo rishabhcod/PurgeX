@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0A0A0A"
+    android:padding="20dp"
+    android:overScrollMode="never">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
+
+        <!-- Header / Title -->
+        <TextView
+            android:id="@+id/appTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="PurgeX"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="#00FF66"
+            android:fontFamily="monospace"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="6dp"
+            android:shadowColor="#001100"
+            android:shadowDx="0"
+            android:shadowDy="0"
+            android:shadowRadius="6"/>
+
+        <!-- Small subtitle -->
+        <TextView
+            android:id="@+id/subTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="For SIH 2025"
+            android:textSize="13sp"
+            android:textColor="#66FF99"
+            android:fontFamily="monospace"
+            android:layout_marginBottom="18dp"/>
+
+        <!-- Status output (terminal style) -->
+        <ScrollView
+            android:id="@+id/statusScroll"
+            android:layout_width="match_parent"
+            android:layout_height="160dp"
+            android:background="#151515"
+            android:overScrollMode="always"
+            android:layout_marginBottom="16dp"
+            android:padding="10dp"
+            android:scrollbars="vertical">
+
+            <TextView
+                android:id="@+id/statusText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="> Status: Ready"
+                android:textSize="14sp"
+                android:fontFamily="monospace"
+                android:textColor="#39FF14"
+                android:lineSpacingExtra="3dp"/>
+        </ScrollView>
+
+        <!-- Grant Access -->
+        <Button
+            android:id="@+id/grantAccessButton"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="Grant Folder Access"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#1E1E1E"
+            android:fontFamily="monospace"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/btn_neutral"/>
+
+        <!-- Wipe Button -->
+        <Button
+            android:id="@+id/wipeButton"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="⚠ Initiate Wipe"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:fontFamily="monospace"
+            android:background="@drawable/btn_danger"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Progress -->
+        <LinearLayout
+            android:id="@+id/progressContainer"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:visibility="gone"
+            android:layout_marginBottom="16dp">
+
+            <ProgressBar
+                android:id="@+id/wipeProgress"
+                style="?android:attr/progressBarStyleSmall"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:indeterminate="true"/>
+
+            <TextView
+                android:id="@+id/progressText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="  Wiping... performing crypto-erase"
+                android:textSize="14sp"
+                android:textColor="#FFFFFF"
+                android:fontFamily="monospace"/>
+        </LinearLayout>
+
+        <!-- Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#1E1E1E"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- About toggle -->
+        <TextView
+            android:id="@+id/aboutToggle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="▶ About"
+            android:textColor="#00FF66"
+            android:fontFamily="monospace"
+            android:textSize="15sp"
+            android:padding="8dp"/>
+
+        <!-- About content -->
+        <TextView
+            android:id="@+id/aboutText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="PurgeX is a secure wipe tool built for SIH 2025. With one tap, it removes the encryption keys stored in hardware and resets the device. Once the keys are gone, leftover data is just unreadable noise."
+            android:visibility="gone"
+            android:textColor="#A8F7C6"
+            android:fontFamily="monospace"
+            android:textSize="13sp"
+            android:padding="10dp"
+            android:lineSpacingExtra="3dp"
+            android:background="#121212"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- How it works toggle -->
+        <TextView
+            android:id="@+id/howToggle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="▶ How it works"
+            android:textColor="#66FF99"
+            android:fontFamily="monospace"
+            android:textSize="15sp"
+            android:padding="8dp"/>
+
+        <!-- How it works content -->
+        <ScrollView
+            android:id="@+id/howScroll"
+            android:layout_width="match_parent"
+            android:layout_height="160dp"
+            android:visibility="gone"
+            android:padding="10dp"
+            android:overScrollMode="always"
+            android:background="#121212"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:id="@+id/howText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Always Encrypted → Files are stored in encrypted form.\n\nCrypto-Erase → PurgeX deletes the key from secure hardware.\n\nFactory Reset → Clears apps, accounts, and settings.\n\nCertificate → A signed PDF/JSON confirms the wipe.\n\nVerification → Certificates can be checked offline or shared.\n\nOffline → PurgeX runs without internet access.\n\nStandards → Built in line with NIST SP 800-88 secure erasure guidelines."
+                android:textColor="#CFFFD6"
+                android:fontFamily="monospace"
+                android:textSize="13sp"
+                android:lineSpacingExtra="4dp"/>
+        </ScrollView>
+
+        <!-- Footer badge -->
+        <TextView
+            android:id="@+id/nistBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/badge_background"
+            android:text="Offline and NIST SP 800-88 Compliant"
+            android:textColor="#00FF66"
+            android:gravity="center"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
+            android:fontFamily="monospace"
+            android:textSize="13sp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"/>
+
+
+        <!-- Version text -->
+        <TextView
+            android:id="@+id/footer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="v1.1 · PurgeX · Team Spicy Jalebi"
+            android:textSize="12sp"
+            android:textColor="#4DF09A"
+            android:fontFamily="monospace"
+            android:gravity="center"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Bottom buttons row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/certificatesButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="Certificates"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:fontFamily="monospace"
+                android:background="@drawable/btn_neutral"
+                android:layout_marginEnd="8dp"/>
+
+            <Button
+                android:id="@+id/logsButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="Logs"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:fontFamily="monospace"
+                android:background="@drawable/btn_neutral"
+                android:layout_marginStart="8dp"/>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
